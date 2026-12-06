@@ -1,0 +1,229 @@
+{
+ "bengaluru": {
+  "name": "Bengaluru",
+  "color": "#e6261f",
+  "geo": [
+   "bengaluru"
+  ],
+  "areas": {
+   "Koramangala": [
+    12.9352,
+    77.6245
+   ],
+   "HSR Layout": [
+    12.9116,
+    77.6474
+   ],
+   "Indiranagar": [
+    12.9784,
+    77.6408
+   ],
+   "Bellandur": [
+    12.926,
+    77.6762
+   ],
+   "Marathahalli ORR": [
+    12.944,
+    77.699
+   ],
+   "Whitefield": [
+    12.9698,
+    77.75
+   ],
+   "JP Nagar": [
+    12.9063,
+    77.5857
+   ],
+   "Jakkur": [
+    13.078,
+    77.606
+   ],
+   "Hebbal": [
+    13.0358,
+    77.597
+   ],
+   "MG Road": [
+    12.9756,
+    77.6066
+   ],
+   "Electronic City": [
+    12.8452,
+    77.6602
+   ],
+   "Jigani": [
+    12.786,
+    77.639
+   ]
+  }
+ },
+ "gurugram": {
+  "name": "Gurugram",
+  "color": "#0a5cff",
+  "geo": [
+   "gurugram",
+   "delhi"
+  ],
+  "areas": {
+   "Cyber City": [
+    28.495,
+    77.089
+   ],
+   "Udyog Vihar": [
+    28.505,
+    77.079
+   ],
+   "MG Road": [
+    28.48,
+    77.08
+   ],
+   "Sector 44": [
+    28.451,
+    77.072
+   ],
+   "Golf Course Road": [
+    28.442,
+    77.102
+   ],
+   "Golf Course Ext. Road": [
+    28.406,
+    77.087
+   ],
+   "Sohna Road": [
+    28.41,
+    77.042
+   ],
+   "Manesar": [
+    28.354,
+    76.94
+   ]
+  }
+ },
+ "delhi": {
+  "name": "Delhi NCR",
+  "color": "#d98e00",
+  "geo": [
+   "delhi"
+  ],
+  "areas": {
+   "Connaught Place": [
+    28.6315,
+    77.2167
+   ],
+   "Burari": [
+    28.753,
+    77.198
+   ],
+   "South Delhi": [
+    28.5245,
+    77.2066
+   ],
+   "Nehru Place": [
+    28.549,
+    77.253
+   ],
+   "Okhla": [
+    28.5355,
+    77.27
+   ],
+   "Noida": [
+    28.62,
+    77.37
+   ],
+   "Noida Expressway": [
+    28.545,
+    77.392
+   ]
+  }
+ },
+ "mumbai": {
+  "name": "Mumbai",
+  "color": "#00a05a",
+  "geo": [
+   "mumbai"
+  ],
+  "areas": {
+   "Goregaon": [
+    19.1663,
+    72.8526
+   ],
+   "Andheri": [
+    19.1136,
+    72.8697
+   ],
+   "Powai": [
+    19.1176,
+    72.906
+   ],
+   "Ghatkopar West": [
+    19.086,
+    72.908
+   ],
+   "Bandra": [
+    19.0596,
+    72.8295
+   ],
+   "BKC": [
+    19.066,
+    72.868
+   ],
+   "Lower Parel": [
+    18.998,
+    72.83
+   ]
+  }
+ },
+ "chennai": {
+  "name": "Chennai",
+  "color": "#8a3ffc",
+  "geo": [
+   "chennai"
+  ],
+  "areas": {
+   "Avadi": [
+    13.1067,
+    80.097
+   ],
+   "Guindy": [
+    13.0067,
+    80.2206
+   ],
+   "Perungudi (OMR)": [
+    12.9654,
+    80.2461
+   ],
+   "Tambaram": [
+    12.9249,
+    80.1
+   ],
+   "Potheri": [
+    12.826,
+    80.044
+   ]
+  }
+ },
+ "hyderabad": {
+  "name": "Hyderabad",
+  "color": "#00a3b4",
+  "geo": [
+   "hyderabad"
+  ],
+  "areas": {
+   "HITEC City": [
+    17.4474,
+    78.3762
+   ],
+   "Madhapur": [
+    17.4483,
+    78.3915
+   ],
+   "Gachibowli": [
+    17.4401,
+    78.3489
+   ],
+   "Jubilee Hills": [
+    17.4326,
+    78.4071
+   ]
+  }
+ }
+}

@@ -1,0 +1,14 @@
+[
+ {"name": "Razorpay", "slug": "razorpay", "website": "razorpay.com", "stage": "late"},
+ {"name": "CRED", "slug": "cred", "website": "cred.club", "stage": "late"},
+ {"name": "Meesho", "slug": "meesho", "website": "meesho.com", "stage": "pub"},
+ {"name": "PhonePe", "slug": "phonepe", "website": "phonepe.com", "stage": "late"},
+ {"name": "Postman", "slug": "postman", "website": "postman.com", "stage": "late"},
+ {"name": "BrowserStack", "slug": "browserstack", "website": "browserstack.com", "stage": "late"},
+ {"name": "Chargebee", "slug": "chargebee", "website": "chargebee.com", "stage": "late"},
+ {"name": "smallcase", "slug": "smallcase", "website": "smallcase.com", "stage": "late"},
+ {"name": "Khatabook", "slug": "khatabook", "website": "khatabook.com", "stage": "late"},
+ {"name": "Unacademy", "slug": "unacademy", "website": "unacademy.com", "stage": "late"},
+ {"name": "Spinny", "slug": "spinny", "website": "spinny.com", "stage": "late"},
+ {"name": "Plum", "slug": "plum", "website": "plumhq.com", "stage": "ab"}
+]
