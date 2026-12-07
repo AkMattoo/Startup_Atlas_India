@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "jobs": [
   {
    "id": "indeed-aajnv7mvkfnp",
@@ -1468,22 +1468,6 @@
    "domain": "mkt",
    "posted": "2026-10-08",
    "url": "https://to.indeed.com/aabkc9xw92mm",
-   "source": "Indeed (snapshot 6 Dec 2026)",
-   "salary": null,
-   "lat": null,
-   "lng": null
-  },
-  {
-   "id": "indeed-aaqbrbg2y6c9",
-   "city": "bengaluru",
-   "companyId": "bengaluru:reward360",
-   "company": "Reward360",
-   "title": "Product Intern",
-   "area": "",
-   "type": "internship",
-   "domain": "prod",
-   "posted": "2026-10-07",
-   "url": "https://to.indeed.com/aaqbrbg2y6c9",
    "source": "Indeed (snapshot 6 Dec 2026)",
    "salary": null,
    "lat": null,
