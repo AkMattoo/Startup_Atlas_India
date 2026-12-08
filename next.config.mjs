@@ -36,7 +36,11 @@ const nextConfig = {
   poweredByHeader: false,
   outputFileTracingRoot: path.dirname(fileURLToPath(import.meta.url)),
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // the service worker must always be fresh so app updates reach phones quickly
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Content-Type", value: "application/javascript; charset=utf-8" }] },
+    ];
   },
 };
 export default nextConfig;
