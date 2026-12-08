@@ -1,14 +1,131 @@
 [
- {"name": "Razorpay", "slug": "razorpay", "website": "razorpay.com", "stage": "late"},
- {"name": "CRED", "slug": "cred", "website": "cred.club", "stage": "late"},
- {"name": "Meesho", "slug": "meesho", "website": "meesho.com", "stage": "pub"},
- {"name": "PhonePe", "slug": "phonepe", "website": "phonepe.com", "stage": "late"},
- {"name": "Postman", "slug": "postman", "website": "postman.com", "stage": "late"},
- {"name": "BrowserStack", "slug": "browserstack", "website": "browserstack.com", "stage": "late"},
- {"name": "Chargebee", "slug": "chargebee", "website": "chargebee.com", "stage": "late"},
- {"name": "smallcase", "slug": "smallcase", "website": "smallcase.com", "stage": "late"},
- {"name": "Khatabook", "slug": "khatabook", "website": "khatabook.com", "stage": "late"},
- {"name": "Unacademy", "slug": "unacademy", "website": "unacademy.com", "stage": "late"},
- {"name": "Spinny", "slug": "spinny", "website": "spinny.com", "stage": "late"},
- {"name": "Plum", "slug": "plum", "website": "plumhq.com", "stage": "ab"}
+ {
+  "name": "CRED",
+  "slug": "cred",
+  "website": "cred.club",
+  "stage": "late"
+ },
+ {
+  "name": "Meesho",
+  "slug": "meesho",
+  "website": "meesho.com",
+  "stage": "pub"
+ },
+ {
+  "name": "PhonePe",
+  "slug": "phonepe",
+  "website": "phonepe.com",
+  "stage": "late"
+ },
+ {
+  "name": "Postman",
+  "slug": "postman",
+  "website": "postman.com",
+  "stage": "late"
+ },
+ {
+  "name": "BrowserStack",
+  "slug": "browserstack",
+  "website": "browserstack.com",
+  "stage": "late"
+ },
+ {
+  "name": "Chargebee",
+  "slug": "chargebee",
+  "website": "chargebee.com",
+  "stage": "late"
+ },
+ {
+  "name": "smallcase",
+  "slug": "smallcase",
+  "website": "smallcase.com",
+  "stage": "late"
+ },
+ {
+  "name": "Khatabook",
+  "slug": "khatabook",
+  "website": "khatabook.com",
+  "stage": "late"
+ },
+ {
+  "name": "Unacademy",
+  "slug": "unacademy",
+  "website": "unacademy.com",
+  "stage": "late"
+ },
+ {
+  "name": "Spinny",
+  "slug": "spinny",
+  "website": "spinny.com",
+  "stage": "late"
+ },
+ {
+  "name": "Plum",
+  "slug": "plum",
+  "website": "plumhq.com",
+  "stage": "ab"
+ },
+ {
+  "name": "Razorpay",
+  "slug": "razorpaysoftwareprivatelimited",
+  "ats": "greenhouse",
+  "website": "razorpay.com",
+  "stage": "late"
+ },
+ {
+  "name": "Groww",
+  "slug": "groww",
+  "ats": "greenhouse-eu",
+  "website": "groww.in",
+  "stage": "pub"
+ },
+ {
+  "name": "Nium",
+  "slug": "nium",
+  "ats": "lever",
+  "website": "nium.com",
+  "stage": "late"
+ },
+ {
+  "name": "Liberis",
+  "slug": "liberis",
+  "ats": "greenhouse",
+  "website": "liberis.com",
+  "stage": "und"
+ },
+ {
+  "name": "Blenheim Chalcot India",
+  "slug": "blenheimchalcotindia",
+  "ats": "greenhouse",
+  "website": "blenheimchalcot.com",
+  "stage": "und"
+ },
+ {
+  "name": "FourKites",
+  "slug": "fourkites",
+  "ats": "greenhouse",
+  "website": "fourkites.com",
+  "stage": "late"
+ },
+ {
+  "name": "ValGenesis",
+  "slug": "valgenesis",
+  "ats": "lever",
+  "website": "valgenesis.com",
+  "stage": "late"
+ },
+ {
+  "name": "Zenoti",
+  "slug": "zenoti",
+  "ats": "greenhouse",
+  "website": "zenoti.com",
+  "stage": "late"
+ },
+ {
+  "name": "Tide",
+  "slug": "tide",
+  "ats": "greenhouse",
+  "website": "tide.co",
+  "stage": "late"
+ }
 ]

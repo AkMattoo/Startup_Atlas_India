@@ -92,6 +92,7 @@ async function fromBoards() {
   for (const b of boards) {
     const tries = [
       ["greenhouse", `https://boards-api.greenhouse.io/v1/boards/${b.slug}/jobs`, (d) => d.jobs.map((j) => ({ title: j.title, where: j.location?.name, url: j.absolute_url, posted: j.updated_at }))],
+      ["greenhouse-eu", `https://boards-api.eu.greenhouse.io/v1/boards/${b.slug}/jobs`, (d) => d.jobs.map((j) => ({ title: j.title, where: j.location?.name, url: j.absolute_url, posted: j.updated_at }))],
       ["lever", `https://api.lever.co/v0/postings/${b.slug}?mode=json`, (d) => d.map((j) => ({ title: j.text, where: [j.categories?.location, ...(j.categories?.allLocations || [])].join(" "), url: j.hostedUrl, posted: new Date(j.createdAt).toISOString(), extra: j.categories?.commitment }))],
       ["ashby", `https://api.ashbyhq.com/posting-api/job-board/${b.slug}`, (d) => d.jobs.map((j) => ({ title: j.title, where: [j.location, ...(j.secondaryLocations || []).map((s) => s.location)].join(" "), url: j.jobUrl, posted: j.publishedAt, extra: j.employmentType }))],
     ].filter(([ats]) => !b.ats || b.ats === ats);
@@ -188,7 +189,7 @@ function discoverBoards() {
   const known = new Set(boards.map((b) => b.slug.toLowerCase()));
   const found = [];
   for (const j of fresh.values()) {
-    const m = String(j.url).match(/(?:boards|job-boards)\.greenhouse\.io\/([\w-]+)|jobs\.lever\.co\/([\w-]+)|jobs\.ashbyhq\.com\/([\w-]+)/i);
+    const m = String(j.url).match(/(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io\/([\w-]+)|jobs\.lever\.co\/([\w-]+)|jobs\.ashbyhq\.com\/([\w-]+)/i);
     if (!m) continue;
     const slugFound = (m[1] || m[2] || m[3]).toLowerCase();
     if (known.has(slugFound) || slugFound === "embed") continue;
