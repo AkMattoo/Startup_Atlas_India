@@ -12,13 +12,15 @@ import CompanyCard, { type Row } from "./CompanyCard";
 import { placeRows } from "@/lib/place";
 import { CITIES, colorFor, initials, logoUrl, type CityKey } from "@/lib/shared";
 
-const TILE_URL = process.env.NEXT_PUBLIC_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const RAW_TILE = process.env.NEXT_PUBLIC_TILE_URL || "";
+// fall back to OpenStreetMap if the setting isn't a real tile address
+const TILE_URL = /^https:\/\/.+\{z\}.+\{x\}.+\{y\}/.test(RAW_TILE) ? RAW_TILE : "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTR = process.env.NEXT_PUBLIC_TILE_ATTRIBUTION ||
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-function pinIcon(co: Row, selected: boolean) {
+function pinIcon(co: Row, selected: boolean, hasNew: boolean) {
   const col = colorFor(co.name);
   const url = logoUrl(co.website);
   const fallback = `<span>${esc(initials(co.name))}</span>`;
@@ -26,14 +28,15 @@ function pinIcon(co: Row, selected: boolean) {
     ? `<img src="${url}" alt="" onerror="var p=this.parentNode;p.classList.add('mono');p.insertAdjacentHTML('afterbegin','${fallback}');this.remove()" onload="if(this.naturalWidth<=16){this.onerror()}">`
     : fallback;
   const cp = co.careersOnly && !co.jobs.length;
-  const html = `<div class="pin${url ? "" : " mono"}${cp ? " cp" : ""}${selected ? " sel" : ""}" style="--pc:${col}">${inner}${co.jobs.length ? `<b>${co.jobs.length}</b>` : ""}</div>`;
+  const html = `<div class="pin${url ? "" : " mono"}${cp ? " cp" : ""}${selected ? " sel" : ""}${hasNew ? " isnew" : ""}" style="--pc:${col}">${inner}${hasNew ? '<i class="nd" title="New roles"></i>' : ""}${co.jobs.length ? `<b>${co.jobs.length}</b>` : ""}</div>`;
   return L.divIcon({ className: "", html, iconSize: [42, 42], iconAnchor: [21, 21], popupAnchor: [0, -20] });
 }
 
 function clusterIcon(c: L.MarkerCluster) {
   const n = c.getChildCount();
   const size = n < 5 ? 44 : n < 15 ? 52 : 60;
-  return L.divIcon({ className: "", html: `<div class="clus" style="width:${size}px;height:${size}px"><span>${n}</span><small>startups</small></div>`, iconSize: [size, size] });
+  const hasNew = c.getAllChildMarkers().some((m) => m.options.zIndexOffset === 500);
+  return L.divIcon({ className: "", html: `<div class="clus" style="width:${size}px;height:${size}px"><span>${n}</span><small>startups</small>${hasNew ? '<i class="nd" title="Has new roles"></i>' : ""}</div>`, iconSize: [size, size] });
 }
 
 function FitCity({ city, pts }: { city: CityKey; pts: [number, number][] }) {
@@ -49,8 +52,9 @@ function FitCity({ city, pts }: { city: CityKey; pts: [number, number][] }) {
 }
 
 /** All startup pins, grouped into clusters that split apart as you zoom in. */
-function Pins({ placed, selected, onSelect, focus }: {
+function Pins({ placed, selected, onSelect, focus, newIds }: {
   placed: { co: Row; ll: [number, number] }[]; selected: string | null; onSelect: (id: string) => void; focus: { id: string; n: number } | null;
+  newIds: Set<string>;
 }) {
   const map = useMap();
   const group = useRef<L.MarkerClusterGroup | null>(null);
@@ -68,13 +72,14 @@ function Pins({ placed, selected, onSelect, focus }: {
     g.clearLayers(); markers.current = {};
     const made: Root[] = [];
     for (const { co, ll } of placed) {
-      const m = L.marker(ll, { icon: pinIcon(co, selected === co.id), title: co.name, riseOnHover: true });
+      const hasNew = co.jobs.some((j) => newIds.has(j.id));
+      const m = L.marker(ll, { icon: pinIcon(co, selected === co.id, hasNew), title: co.name, riseOnHover: true, zIndexOffset: hasNew ? 500 : 0 });
       const el = document.createElement("div");
       let root: Root | null = null;
       m.bindPopup(el, { maxWidth: 340, minWidth: 260, autoPanPadding: [40, 40] });
       m.on("popupopen", () => {
         if (!root) { root = createRoot(el); made.push(root); }
-        flushSync(() => root!.render(<CompanyCard co={co} compact />));
+        flushSync(() => root!.render(<CompanyCard co={co} compact newIds={newIds} />));
         m.getPopup()?.update();
       });
       m.on("click", () => onSelect(co.id));
@@ -83,7 +88,7 @@ function Pins({ placed, selected, onSelect, focus }: {
     }
     roots.current = made;
     return () => { const old = roots.current; setTimeout(() => old.forEach((r) => r.unmount()), 0); };
-  }, [placed, selected, onSelect]);
+  }, [placed, selected, onSelect, newIds]);
 
   useEffect(() => {
     if (!focus || !group.current) return;
@@ -94,8 +99,9 @@ function Pins({ placed, selected, onSelect, focus }: {
   return null;
 }
 
-export default function MapView({ city, rows, selected, onSelect, focus }: {
+export default function MapView({ city, rows, selected, onSelect, focus, newIds }: {
   city: CityKey; rows: Row[]; selected: string | null; onSelect: (id: string) => void; focus: { id: string; n: number } | null;
+  newIds: Set<string>;
 }) {
   const [wards, setWards] = useState<FeatureCollection[]>([]);
   const [showWards, setShowWards] = useState(false);
@@ -120,7 +126,7 @@ export default function MapView({ city, rows, selected, onSelect, focus }: {
             style={{ color: CITIES[city].color, weight: 1, fillOpacity: 0.04, opacity: 0.55 }}
             onEachFeature={(f, l) => l.bindTooltip(String(f.properties?.n ?? ""), { sticky: true })} />
         ))}
-        <Pins placed={placed} selected={selected} onSelect={onSelect} focus={focus} />
+        <Pins placed={placed} selected={selected} onSelect={onSelect} focus={focus} newIds={newIds} />
       </MapContainer>
       <div className="maptools">
         <label><input type="checkbox" checked={showWards} onChange={(e) => setShowWards(e.target.checked)} /> Ward boundaries</label>

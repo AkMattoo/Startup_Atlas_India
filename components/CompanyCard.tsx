@@ -24,17 +24,21 @@ export function Logo({ co, size = 40 }: { co: Company; size?: number }) {
 
 const PREVIEW = 3;
 
-export default function CompanyCard({ co, selected, onPick, compact, scores, extra }: {
+export default function CompanyCard({ co, selected, onPick, compact, scores, extra, newIds }: {
   co: Row; selected?: boolean; onPick?: () => void; compact?: boolean;
   /** role id → resume match score, when the visitor has uploaded a resume */
   scores?: Record<string, number>; extra?: React.ReactNode;
+  /** roles this visitor hasn't seen before */
+  newIds?: Set<string>;
 }) {
+  const fresh = newIds ? co.jobs.filter((j) => newIds.has(j.id)).length : 0;
   const best = scores ? Math.max(0, ...co.jobs.map((j) => scores[j.id] ?? 0)) : 0;
   const [open, setOpen] = useState(false);
   const interactive = !!onPick;
   const careersOnly = co.careersOnly && !co.jobs.length;
   const internships = co.jobs.filter((j) => j.type === "internship").length;
-  const shown = open ? co.jobs : co.jobs.slice(0, compact ? 4 : PREVIEW);
+  const ordered = fresh ? [...co.jobs].sort((a, b) => Number(newIds!.has(b.id)) - Number(newIds!.has(a.id))) : co.jobs;
+  const shown = open ? ordered : ordered.slice(0, compact ? 4 : PREVIEW);
   const skip = (e: React.SyntheticEvent) => !!(e.target as HTMLElement).closest("a,button");
 
   return (
@@ -61,6 +65,7 @@ export default function CompanyCard({ co, selected, onPick, compact, scores, ext
         <span className="st">{STAGES[co.stage]}</span>
         {careersOnly ? <span>Hiring via careers page</span> : <span>{co.jobs.length} open role{co.jobs.length === 1 ? "" : "s"}</span>}
         {internships > 0 && <span className="in">{internships} internship{internships === 1 ? "" : "s"}</span>}
+        {fresh > 0 && <span className="nw">{fresh} new</span>}
         {best >= 50 && <span className="mt">{best}% match</span>}
       </div>
       {co.jobs.length > 0 && (
@@ -68,6 +73,7 @@ export default function CompanyCard({ co, selected, onPick, compact, scores, ext
           {shown.map((j) => (
             <li key={j.id}>
               <a href={safeUrl(j.url)} target="_blank" rel="noopener noreferrer">{j.title}</a>
+              {newIds?.has(j.id) && <em className="jn">New</em>}
               {scores && (scores[j.id] ?? 0) >= 50 && <em className="jm">{scores[j.id]}%</em>}
               <span>{j.type === "internship" ? "Internship" : "Full-time"} · {DOMAINS[j.domain]} · <b className={payFor(j).estimated ? "" : "real"}>{fmtPay(payFor(j))}</b> · {fmtDate(j.posted)}</span>
             </li>
