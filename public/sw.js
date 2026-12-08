@@ -1,9 +1,7 @@
 // Service worker: lets the app open offline and load faster on repeat visits.
-const VERSION = "sa-v1";
+const VERSION = "sa-v2";
 const SHELL = `${VERSION}-shell`;
 const STATIC = `${VERSION}-static`;
-const TILES = `${VERSION}-tiles`;
-const MAX_TILES = 400;
 
 // On install, save the home page plus every script and stylesheet it uses, so the app opens offline.
 async function precache() {
@@ -27,12 +25,6 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-async function trim(cacheName, max) {
-  const c = await caches.open(cacheName);
-  const keys = await c.keys();
-  for (let i = 0; i < keys.length - max; i++) await c.delete(keys[i]);
-}
-
 async function cacheFirst(req, name) {
   const hit = await caches.match(req);
   if (hit) return hit;
@@ -51,16 +43,6 @@ async function networkFirst(req, name, fallbackUrl) {
   }
 }
 
-async function staleWhileRevalidate(req, name) {
-  const c = await caches.open(name);
-  const hit = await c.match(req);
-  const fresh = fetch(req).then((res) => {
-    if (res.ok || res.type === "opaque") { c.put(req, res.clone()); trim(name, MAX_TILES); }
-    return res;
-  }).catch(() => hit);
-  return hit || fresh;
-}
-
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
@@ -73,8 +55,6 @@ self.addEventListener("fetch", (e) => {
     if (url.pathname.startsWith("/api/news")) return e.respondWith(networkFirst(req, STATIC));
     return;
   }
-  // Map tiles: show saved tiles straight away and refresh them in the background.
-  if (/tile\.openstreetmap\.org|api\.maptiler\.com|basemaps\.cartocdn\.com/.test(url.hostname)) {
-    return e.respondWith(staleWhileRevalidate(req, TILES));
-  }
+  // Requests to other sites, such as map tiles and logos, go straight to the network.
+  // The browser caches tiles itself, and the site's security rules don't let this worker fetch them.
 });
