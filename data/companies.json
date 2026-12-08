@@ -1771,5 +1771,15 @@
   "careersOnly": true,
   "careers": "https://www.ycombinator.com/companies/adalat-ai/jobs",
   "note": "AI OS transforming courts, accelerating justice"
+ },
+ {
+  "id": "delhi:cred",
+  "city": "delhi",
+  "name": "CRED",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "cred.club",
+  "careersOnly": false
  }
 ]
