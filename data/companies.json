@@ -1781,5 +1781,125 @@
   "sector": "",
   "website": "cred.club",
   "careersOnly": false
+ },
+ {
+  "id": "gurugram:razorpay",
+  "city": "gurugram",
+  "name": "Razorpay",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "razorpay.com",
+  "careersOnly": false
+ },
+ {
+  "id": "mumbai:nium",
+  "city": "mumbai",
+  "name": "Nium",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "nium.com",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:nium",
+  "city": "bengaluru",
+  "name": "Nium",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "nium.com",
+  "careersOnly": false
+ },
+ {
+  "id": "mumbai:blenheim-chalcot-india",
+  "city": "mumbai",
+  "name": "Blenheim Chalcot India",
+  "area": "",
+  "stage": "und",
+  "sector": "",
+  "website": "blenheimchalcot.com",
+  "careersOnly": false
+ },
+ {
+  "id": "chennai:fourkites",
+  "city": "chennai",
+  "name": "FourKites",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "fourkites.com",
+  "careersOnly": false
+ },
+ {
+  "id": "chennai:valgenesis",
+  "city": "chennai",
+  "name": "ValGenesis",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "valgenesis.com",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:valgenesis",
+  "city": "bengaluru",
+  "name": "ValGenesis",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "valgenesis.com",
+  "careersOnly": false
+ },
+ {
+  "id": "hyderabad:valgenesis",
+  "city": "hyderabad",
+  "name": "ValGenesis",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "valgenesis.com",
+  "careersOnly": false
+ },
+ {
+  "id": "hyderabad:zenoti",
+  "city": "hyderabad",
+  "name": "Zenoti",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "zenoti.com",
+  "careersOnly": false
+ },
+ {
+  "id": "hyderabad:tide",
+  "city": "hyderabad",
+  "name": "Tide",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "tide.co",
+  "careersOnly": false
+ },
+ {
+  "id": "delhi:tide",
+  "city": "delhi",
+  "name": "Tide",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "tide.co",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:tide",
+  "city": "bengaluru",
+  "name": "Tide",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "tide.co",
+  "careersOnly": false
  }
 ]
