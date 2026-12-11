@@ -1901,5 +1901,15 @@
   "sector": "",
   "website": "tide.co",
   "careersOnly": false
+ },
+ {
+  "id": "mumbai:razorpay",
+  "city": "mumbai",
+  "name": "Razorpay",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "razorpay.com",
+  "careersOnly": false
  }
 ]
