@@ -14,7 +14,7 @@
     "fast-xml-parser": "^5.12.1",
     "leaflet": "1.9.4",
     "leaflet.markercluster": "1.5.3",
-    "mammoth": "1.11.0",
+    "mammoth": "1.13.1",
     "next": "15.5.29",
     "pdfjs-dist": "4.10.38",
     "react": "19.3.1",
