@@ -161,7 +161,10 @@
   "slug": "emergentlabsinc",
   "ats": "greenhouse",
   "website": "emergent.sh",
-  "stage": "ab"
+  "stage": "ab",
+  "areas": {
+   "bengaluru": "Marathahalli ORR"
+  }
  },
  {
   "name": "Revefi",
@@ -210,7 +213,10 @@
   "slug": "hevodata",
   "ats": "lever",
   "website": "hevodata.com",
-  "stage": "ab"
+  "stage": "ab",
+  "areas": {
+   "bengaluru": "HSR Layout"
+  }
  },
  {
   "name": "DevRev",
@@ -238,14 +244,22 @@
   "slug": "swiggy",
   "ats": "smartrecruiters",
   "website": "swiggy.com",
-  "stage": "pub"
+  "stage": "pub",
+  "areas": {
+   "bengaluru": "Whitefield",
+   "delhi": "Noida"
+  }
  },
  {
   "name": "Leena AI",
   "slug": "leena-ai",
   "ats": "workable",
   "website": "leena.ai",
-  "stage": "ab"
+  "stage": "ab",
+  "areas": {
+   "bengaluru": "HSR Layout",
+   "gurugram": "Sohna Road"
+  }
  },
  {
   "name": "Pocket FM",
