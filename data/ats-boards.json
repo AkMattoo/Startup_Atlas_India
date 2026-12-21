@@ -146,7 +146,8 @@
   "website": "tide.co",
   "stage": "late",
   "areas": {
-   "hyderabad": "Madhapur"
+   "hyderabad": "Madhapur",
+   "delhi": "Jhandewalan"
   }
  },
  {
@@ -154,7 +155,10 @@
   "slug": "gushwork",
   "ats": "lever",
   "website": "gushwork.ai",
-  "stage": "pre"
+  "stage": "pre",
+  "areas": {
+   "bengaluru": "Indiranagar"
+  }
  },
  {
   "name": "Emergent",
@@ -178,21 +182,31 @@
   "slug": "zeta",
   "ats": "lever",
   "website": "zeta.tech",
-  "stage": "late"
+  "stage": "late",
+  "areas": {
+   "bengaluru": "Domlur",
+   "mumbai": "Goregaon"
+  }
  },
  {
   "name": "100ms",
   "slug": "100ms",
   "ats": "lever",
   "website": "100ms.live",
-  "stage": "ab"
+  "stage": "ab",
+  "areas": {
+   "bengaluru": "Domlur"
+  }
  },
  {
   "name": "Sarvam AI",
   "slug": "sarvam",
   "ats": "ashby",
   "website": "sarvam.ai",
-  "stage": "ab"
+  "stage": "ab",
+  "areas": {
+   "bengaluru": "Indiranagar"
+  }
  },
  {
   "name": "Observe.AI",
@@ -206,7 +220,10 @@
   "slug": "mindtickle",
   "ats": "lever",
   "website": "mindtickle.com",
-  "stage": "late"
+  "stage": "late",
+  "areas": {
+   "bengaluru": "Marathahalli ORR"
+  }
  },
  {
   "name": "Hevo Data",
@@ -230,14 +247,20 @@
   "slug": "enterpret",
   "ats": "greenhouse",
   "website": "enterpret.com",
-  "stage": "ab"
+  "stage": "ab",
+  "areas": {
+   "bengaluru": "Mahadevapura"
+  }
  },
  {
   "name": "Glean India",
   "slug": "gleanwork",
   "ats": "greenhouse",
   "website": "glean.com",
-  "stage": "late"
+  "stage": "late",
+  "areas": {
+   "bengaluru": "Koramangala"
+  }
  },
  {
   "name": "Swiggy",
@@ -247,7 +270,8 @@
   "stage": "pub",
   "areas": {
    "bengaluru": "Whitefield",
-   "delhi": "Noida"
+   "delhi": "Noida",
+   "mumbai": "Andheri"
   }
  },
  {
@@ -280,13 +304,19 @@
   "slug": "apna",
   "ats": "workable",
   "website": "apna.co",
-  "stage": "late"
+  "stage": "late",
+  "areas": {
+   "bengaluru": "Domlur"
+  }
  },
  {
   "name": "CynLr",
   "slug": "cynlr",
   "ats": "ashby",
   "website": "cynlr.com",
-  "stage": "pre"
+  "stage": "pre",
+  "areas": {
+   "bengaluru": "Whitefield"
+  }
  }
 ]
