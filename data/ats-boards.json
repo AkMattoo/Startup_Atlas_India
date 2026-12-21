@@ -76,7 +76,10 @@
   "slug": "razorpaysoftwareprivatelimited",
   "ats": "greenhouse",
   "website": "razorpay.com",
-  "stage": "late"
+  "stage": "late",
+  "areas": {
+   "gurugram": "Cyber City"
+  }
  },
  {
   "name": "Groww",
@@ -306,7 +309,8 @@
   "website": "apna.co",
   "stage": "late",
   "areas": {
-   "bengaluru": "Domlur"
+   "bengaluru": "Domlur",
+   "gurugram": "Cyber City"
   }
  },
  {
