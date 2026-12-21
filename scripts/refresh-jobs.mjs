@@ -1,7 +1,8 @@
 // Pulls fresh startup roles and rewrites data/jobs.json (new companies are added to data/companies.json).
 //
 // Sources, each used only when it is set up:
-//   1. Startup career pages (Greenhouse, Lever, Ashby): free, no key. Edit data/ats-boards.json.
+//   1. Startup career pages (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee): free, no key.
+//      Edit data/ats-boards.json, or run `npm run check-boards` to find and add new ones.
 //   2. JSearch on RapidAPI (Google for Jobs: LinkedIn, Naukri, Indeed and more): free plan, set RAPIDAPI_KEY.
 //   3. Adzuna: free plan, set ADZUNA_APP_ID and ADZUNA_APP_KEY.
 //   4. Y Combinator startups marked as hiring (public yc-oss list): free, no key. Added as careers-page startups.
@@ -12,6 +13,7 @@
 // Usage:  node scripts/refresh-jobs.mjs
 import fs from "node:fs/promises";
 import { MAX_CAREER_DAYS, capPerCompany, isTooSenior, tidyTitle, wrongCity } from "./job-rules.mjs";
+import { ATS, boardFromUrl, readBoard } from "./ats.mjs";
 
 const ENV = process.env;
 const MAX_DAYS = 30;          // drop roles older than this from API sources
@@ -59,7 +61,7 @@ function areaOf(city, text) {
 
 const fresh = new Map();
 const counts = {};
-function add(src, { city, company, title, where = "", url, posted, type, salary = null, lat = null, lng = null, website = "", stage, live = false }) {
+function add(src, { city, company, title, where = "", url, posted, type, salary = null, lat = null, lng = null, website = "", stage, live = false, areas = null }) {
   if (!city || !company || !title || !url || BLOCK.test(company)) return;
   if (!/^https?:\/\//i.test(String(url))) return; // never store javascript: or other odd links
   company = String(company).slice(0, 120); title = tidyTitle(String(title).replace(/<[^>]*>/g, "").slice(0, 200));
@@ -69,7 +71,9 @@ function add(src, { city, company, title, where = "", url, posted, type, salary 
   if (posted && posted < daysAgo(live ? MAX_CAREER_DAYS : MAX_DAYS)) return;
   const key = slug(company) + "|" + slug(title) + "|" + city;
   if (fresh.has(key)) return;
-  const area = areaOf(city, where);
+  // a neighbourhood from the job's location text, else the one saved on the company's career board (data/ats-boards.json "areas")
+  const boardArea = areas?.[city] && cities[city]?.areas?.[areas[city]] ? areas[city] : "";
+  const area = areaOf(city, where) || boardArea;
   const cid = `${city}:${slug(company)}`;
   let co = byId.get(cid);
   if (!co) { co = { id: cid, city, name: company, area, stage: stage || "und", sector: "", website: "", careersOnly: false }; byId.set(cid, co); companies.push(co); }
@@ -90,28 +94,16 @@ async function getJson(url, init) {
   return r.json();
 }
 
-// 1. Career pages on Greenhouse, Lever and Ashby. Each board lists every opening the company has, so we keep the ones in our six cities.
+// 1. Career pages. Each board lists every opening the company has, so we keep the ones in our six cities.
 async function fromBoards() {
   for (const b of boards) {
-    const tries = [
-      ["greenhouse", `https://boards-api.greenhouse.io/v1/boards/${b.slug}/jobs`, (d) => d.jobs.map((j) => ({ title: j.title, where: j.location?.name, url: j.absolute_url, posted: j.updated_at }))],
-      ["greenhouse-eu", `https://boards-api.eu.greenhouse.io/v1/boards/${b.slug}/jobs`, (d) => d.jobs.map((j) => ({ title: j.title, where: j.location?.name, url: j.absolute_url, posted: j.updated_at }))],
-      ["lever", `https://api.lever.co/v0/postings/${b.slug}?mode=json`, (d) => d.map((j) => ({ title: j.text, where: [j.categories?.location, ...(j.categories?.allLocations || [])].join(" "), url: j.hostedUrl, posted: new Date(j.createdAt).toISOString(), extra: j.categories?.commitment }))],
-      ["ashby", `https://api.ashbyhq.com/posting-api/job-board/${b.slug}`, (d) => d.jobs.map((j) => ({ title: j.title, where: [j.location, ...(j.secondaryLocations || []).map((s) => s.location)].join(" "), url: j.jobUrl, posted: j.publishedAt, extra: j.employmentType }))],
-    ].filter(([ats]) => !b.ats || b.ats === ats);
-    let done = false;
-    for (const [ats, url, map] of tries) {
-      try {
-        const list = map(await getJson(url));
-        for (const j of list) {
-          const city = cityOf(j.where);
-          add("Careers page", { city, company: b.name, title: j.title, where: j.where, url: j.url, posted: String(j.posted || "").slice(0, 10),
-            type: isIntern(j.title, j.extra) ? "internship" : "fulltime", website: b.website, stage: b.stage, live: true });
-        }
-        done = true; break;
-      } catch { /* not on this ATS, try the next one */ }
+    const got = await readBoard(b);
+    if (!got) { console.warn(`No public job board found for "${b.name}" (slug "${b.slug}"). Check the slug in data/ats-boards.json.`); continue; }
+    if (!b.ats) b.ats = got.ats; // remember which system answered, so later runs ask it directly
+    for (const j of got.jobs) {
+      add("Careers page", { city: cityOf(j.where), company: b.name, title: j.title, where: j.where, url: j.url, posted: String(j.posted || "").slice(0, 10),
+        type: isIntern(j.title, j.extra) ? "internship" : "fulltime", website: b.website, stage: b.stage, live: true, areas: b.areas });
     }
-    if (!done) console.warn(`No public job board found for "${b.name}" (slug "${b.slug}"). Check the slug in data/ats-boards.json.`);
     await sleep(250);
   }
 }
@@ -187,19 +179,16 @@ async function fromYC() {
   return n;
 }
 
-// Finds Greenhouse, Lever and Ashby boards inside apply links from the search APIs, so they get read in full next time.
+// Finds career boards inside apply links from the search APIs, so they get read in full next time.
 function discoverBoards() {
   const known = new Set(boards.map((b) => b.slug.toLowerCase()));
   const found = [];
   for (const j of fresh.values()) {
-    const m = String(j.url).match(/(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io\/([\w-]+)|jobs\.lever\.co\/([\w-]+)|jobs\.ashbyhq\.com\/([\w-]+)/i);
-    if (!m) continue;
-    const slugFound = (m[1] || m[2] || m[3]).toLowerCase();
-    if (known.has(slugFound) || slugFound === "embed") continue;
-    known.add(slugFound);
-    const ats = m[1] ? "greenhouse" : m[2] ? "lever" : "ashby";
+    const hit = boardFromUrl(j.url);
+    if (!hit || known.has(hit.slug) || !ATS[hit.ats]) continue;
+    known.add(hit.slug);
     const co = byId.get(j.companyId);
-    found.push({ name: j.company, slug: slugFound, ats, website: co?.website || "", stage: co?.stage !== "und" ? co?.stage : undefined });
+    found.push({ name: j.company, slug: hit.slug, ats: hit.ats, website: co?.website || "", stage: co?.stage !== "und" ? co?.stage : undefined });
   }
   return found;
 }
@@ -210,10 +199,8 @@ if (ENV.ADZUNA_APP_ID && ENV.ADZUNA_APP_KEY) await fromAdzuna(); else console.lo
 
 const ycAdded = await fromYC();
 const newBoards = discoverBoards();
-if (newBoards.length) {
-  await fs.writeFile("data/ats-boards.json", JSON.stringify([...boards, ...newBoards], null, 1));
-  console.log(`Found ${newBoards.length} new career boards: ${newBoards.map((b) => b.name).join(", ")}. They'll be read in full on the next run.`);
-}
+await fs.writeFile("data/ats-boards.json", JSON.stringify([...boards, ...newBoards], null, 1) + "\n");
+if (newBoards.length) console.log(`Found ${newBoards.length} new career boards: ${newBoards.map((b) => b.name).join(", ")}. They'll be read in full on the next run.`);
 
 if (!fresh.size && !ycAdded) { console.error("No roles fetched from any source, leaving data unchanged."); process.exit(1); }
 

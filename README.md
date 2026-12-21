@@ -39,14 +39,16 @@ The roles in `data/jobs.json` start as a snapshot from Indeed, taken on 6 Dec 20
 
 | Source | Key needed | What it gives |
 |---|---|---|
-| **Startup career pages** (Greenhouse, Lever, Ashby) | None | Every open role on the boards listed in `data/ats-boards.json`, kept only for the six cities |
+| **Startup career pages** (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee) | None | Every open role on the boards listed in `data/ats-boards.json`, kept only for the six cities |
 | **JSearch** on RapidAPI | `RAPIDAPI_KEY` (free plan, about 200 requests a month) | Google for Jobs results, which covers LinkedIn, Naukri, Indeed and more, often with the company website (for its logo) and pay |
 | **Adzuna** | `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` | Optional extra source |
 | **Y Combinator startups that are hiring** | None | YC companies based in the six cities that say they're hiring, linked to their YC jobs page (from the public yc-oss list) |
 
 ### Getting more companies
-- **Every run grows the board list.** When a JSearch or Adzuna apply link points to a Greenhouse, Lever or Ashby board, that board is added to `data/ats-boards.json`, so the next run reads every opening the startup has.
-- **Add boards by hand.** Any startup whose careers page runs on Greenhouse, Lever or Ashby can go in `data/ats-boards.json`. This gives you the most companies for the least effort.
+- **Run the board checker (easiest).** `npm run check-boards` goes through `data/board-candidates.json`, a list of about 100 Indian startups. For each one it guesses the career-board name, tries all six board systems, and counts the openings in the six cities. Every company that's hiring there gets added to `data/ats-boards.json`, and the next refresh pulls its jobs. To try particular companies, name them: `npm run check-boards -- "Pine Labs" Zepto`. Add `--dry` to see the results without saving anything. To suggest more, add lines to `data/board-candidates.json`; if you know a board's address, put its last part in `slugs` (for `jobs.lever.co/100ms` that's `100ms`).
+- **Every run grows the board list.** When a JSearch or Adzuna apply link points to a career board on one of the six systems, that board is added to `data/ats-boards.json`, so the next run reads every opening the startup has. (The GitHub Action must commit `data/ats-boards.json` for this to stick; see below.)
+- **Add boards by hand.** Any startup whose careers page runs on one of the six systems can go in `data/ats-boards.json`. This gives you the most companies for the least effort.
+- **Give them pins.** A board entry can carry `"areas": { "hyderabad": "Madhapur" }`, so the company's roles land in that neighbourhood whenever the job's own location doesn't name one. The area must be one of the names in `data/cities.json`.
 - **Ask JSearch for more.** Set `JSEARCH_QUERIES` to several searches separated by `;` (for example `startup jobs;startup internship;founding engineer;product intern`) and `JSEARCH_PAGES` to 2 or 3. Each query uses one request per city per page, so 4 queries with 2 pages is 48 requests a run. On the free plan, run that weekly rather than daily.
 - **Add big startups as careers-page entries.** In `data/companies.json`, set `careersOnly: true` and a `careers` link. They show as dashed pins even when you have no roles for them.
 
@@ -55,8 +57,11 @@ Each entry in `data/ats-boards.json` is a startup and its job board slug. The sl
 - `jobs.lever.co/razorpay` → `razorpay`
 - `job-boards.greenhouse.io/postman` → `postman`
 - `jobs.ashbyhq.com/somecompany` → `somecompany`
+- `apply.workable.com/somecompany` → `somecompany`
+- `jobs.smartrecruiters.com/SomeCompany` → `somecompany`
+- `somecompany.recruitee.com` → `somecompany`
 
-The script tries Greenhouse, then Lever, then Ashby for each slug. If none of them works, it prints a warning and skips that entry. Some slugs in the starter list are guesses, so correct or remove any that warn. To find a startup's slug, open its careers page and check where the "Apply" links go.
+If an entry has `"ats"` set, only that system is asked. Otherwise the script tries each system in turn and saves the one that answers. If none of them works, it prints a warning and skips that entry. Some slugs in the starter list are guesses, so correct or remove any that warn. To find a startup's slug, open its careers page and check where the "Apply" links go.
 
 ### JSearch (free key)
 1. Sign up at rapidapi.com, open the **JSearch** API (by OpenWeb Ninja) and subscribe to the free **Basic** plan.

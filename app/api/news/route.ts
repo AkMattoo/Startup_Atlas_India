@@ -28,7 +28,10 @@ export async function GET(req: Request) {
     const xml = await res.text();
     const doc = new XMLParser({ ignoreAttributes: false }).parse(xml);
     const raw = doc?.rss?.channel?.item ?? [];
-    const list = (Array.isArray(raw) ? raw : [raw]).slice(0, 18).map((it: Record<string, unknown>) => {
+    // Google returns stories by relevance, so sort them newest first before keeping 18
+    const when = (it: Record<string, unknown>) => Date.parse(String(it.pubDate ?? "")) || 0;
+    const sorted = (Array.isArray(raw) ? raw : [raw]).sort((a: Record<string, unknown>, b: Record<string, unknown>) => when(b) - when(a));
+    const list = sorted.slice(0, 18).map((it: Record<string, unknown>) => {
       const src = it.source as { "#text"?: string } | string | undefined;
       const source = typeof src === "string" ? src : src?.["#text"] ?? "Google News";
       const title = String(it.title ?? "").replace(new RegExp(`\\s+-\\s+${source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), "");

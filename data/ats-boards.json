@@ -33,7 +33,10 @@
   "name": "Chargebee",
   "slug": "chargebee",
   "website": "chargebee.com",
-  "stage": "late"
+  "stage": "late",
+  "areas": {
+   "chennai": "Taramani"
+  }
  },
  {
   "name": "smallcase",
@@ -84,7 +87,10 @@
   "slug": "nium",
   "ats": "lever",
   "website": "nium.com",
-  "stage": "late"
+  "stage": "late",
+  "areas": {
+   "mumbai": "Goregaon"
+  }
  },
  {
   "name": "Liberis",
@@ -98,14 +104,20 @@
   "slug": "blenheimchalcotindia",
   "ats": "greenhouse",
   "website": "blenheimchalcot.com",
-  "stage": "und"
+  "stage": "und",
+  "areas": {
+   "mumbai": "Andheri"
+  }
  },
  {
   "name": "FourKites",
   "slug": "fourkites",
   "ats": "greenhouse",
   "website": "fourkites.com",
-  "stage": "late"
+  "stage": "late",
+  "areas": {
+   "chennai": "Manapakkam"
+  }
  },
  {
   "name": "ValGenesis",
@@ -119,13 +131,145 @@
   "slug": "zenoti",
   "ats": "greenhouse",
   "website": "zenoti.com",
-  "stage": "late"
+  "stage": "late",
+  "areas": {
+   "hyderabad": "Madhapur"
+  }
  },
  {
   "name": "Tide",
   "slug": "tide",
   "ats": "greenhouse",
   "website": "tide.co",
+  "stage": "late",
+  "areas": {
+   "hyderabad": "Madhapur"
+  }
+ },
+ {
+  "name": "Gushwork",
+  "slug": "gushwork",
+  "ats": "lever",
+  "website": "gushwork.ai",
+  "stage": "pre"
+ },
+ {
+  "name": "Emergent",
+  "slug": "emergentlabsinc",
+  "ats": "greenhouse",
+  "website": "emergent.sh",
+  "stage": "ab"
+ },
+ {
+  "name": "Revefi",
+  "slug": "revefi",
+  "ats": "lever",
+  "website": "revefi.com",
+  "stage": "und"
+ },
+ {
+  "name": "Zeta",
+  "slug": "zeta",
+  "ats": "lever",
+  "website": "zeta.tech",
   "stage": "late"
+ },
+ {
+  "name": "100ms",
+  "slug": "100ms",
+  "ats": "lever",
+  "website": "100ms.live",
+  "stage": "ab"
+ },
+ {
+  "name": "Sarvam AI",
+  "slug": "sarvam",
+  "ats": "ashby",
+  "website": "sarvam.ai",
+  "stage": "ab"
+ },
+ {
+  "name": "Observe.AI",
+  "slug": "observeai",
+  "ats": "greenhouse",
+  "website": "observe.ai",
+  "stage": "late"
+ },
+ {
+  "name": "Mindtickle",
+  "slug": "mindtickle",
+  "ats": "lever",
+  "website": "mindtickle.com",
+  "stage": "late"
+ },
+ {
+  "name": "Hevo Data",
+  "slug": "hevodata",
+  "ats": "lever",
+  "website": "hevodata.com",
+  "stage": "ab"
+ },
+ {
+  "name": "DevRev",
+  "slug": "devrev",
+  "ats": "greenhouse",
+  "website": "devrev.ai",
+  "stage": "ab"
+ },
+ {
+  "name": "Enterpret",
+  "slug": "enterpret",
+  "ats": "greenhouse",
+  "website": "enterpret.com",
+  "stage": "ab"
+ },
+ {
+  "name": "Glean India",
+  "slug": "gleanwork",
+  "ats": "greenhouse",
+  "website": "glean.com",
+  "stage": "late"
+ },
+ {
+  "name": "Swiggy",
+  "slug": "swiggy",
+  "ats": "smartrecruiters",
+  "website": "swiggy.com",
+  "stage": "pub"
+ },
+ {
+  "name": "Leena AI",
+  "slug": "leena-ai",
+  "ats": "workable",
+  "website": "leena.ai",
+  "stage": "ab"
+ },
+ {
+  "name": "Pocket FM",
+  "slug": "pocketfm",
+  "ats": "lever",
+  "website": "pocketfm.com",
+  "stage": "late"
+ },
+ {
+  "name": "Cars24",
+  "slug": "cars24",
+  "ats": "smartrecruiters",
+  "website": "cars24.com",
+  "stage": "late"
+ },
+ {
+  "name": "Apna",
+  "slug": "apna",
+  "ats": "workable",
+  "website": "apna.co",
+  "stage": "late"
+ },
+ {
+  "name": "CynLr",
+  "slug": "cynlr",
+  "ats": "ashby",
+  "website": "cynlr.com",
+  "stage": "pre"
  }
 ]

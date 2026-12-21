@@ -38,7 +38,7 @@ const latest = (r: Row) => r.jobs.reduce((m, j) => (j.posted > m ? j.posted : m)
 export default function Explorer() {
   const [city, setCity] = useState<CityKey>("bengaluru");
   const [view, setView] = useState<View>("map");
-  const [sort, setSort] = useState<Sort>("roles");
+  const [sort, setSort] = useState<Sort>("new"); // newest roles first, so fresh openings from real startups lead
   const [f, setF] = useState<Filters>(EMPTY);
   const [sel, setSel] = useState<string | null>(null);
   // phone only: the filter panel starts folded, and the startup list starts short
@@ -246,7 +246,7 @@ export default function Explorer() {
             {(view === "map" || view === "grid") && (
               <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
                 {profile && <option value="match">Best match first</option>}
-                <option value="roles">Most roles first</option><option value="new">Newest first</option><option value="az">A to Z</option>
+                <option value="new">Newest first</option><option value="roles">Most roles first</option><option value="az">A to Z</option>
               </select>
             )}
             <div className="views" role="group" aria-label="View">

@@ -22,6 +22,13 @@ const SIX = {
 // Gurugram and Delhi NCR are neighbours, so a Delhi role listed under Gurugram (or the reverse) is fine.
 const NEAR = { gurugram: ["delhi"], delhi: ["gurugram"] };
 
+/** Which of the six cities a location text names, or "" if none. */
+export function cityOfText(where) {
+  const t = String(where || "");
+  for (const [k, re] of Object.entries(SIX)) if (re.test(t)) return k;
+  return /\bncr\b/i.test(t) ? "delhi" : "";
+}
+
 export const isTooSenior = (title) => TOO_SENIOR.test(String(title || ""));
 
 /** True when the title names a different city than the one the role is filed under. */

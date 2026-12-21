@@ -1,0 +1,877 @@
+[
+ {
+  "name": "100ms",
+  "website": "100ms.live",
+  "stage": "ab",
+  "slugs": [
+   "100ms"
+  ]
+ },
+ {
+  "name": "Gushwork",
+  "website": "gushwork.ai",
+  "stage": "pre",
+  "slugs": [
+   "gushwork"
+  ]
+ },
+ {
+  "name": "Revefi",
+  "website": "revefi.com",
+  "stage": "und",
+  "slugs": [
+   "revefi"
+  ]
+ },
+ {
+  "name": "Weekday",
+  "website": "weekday.works",
+  "stage": "pre",
+  "slugs": [
+   "weekdayworks"
+  ]
+ },
+ {
+  "name": "Emergent",
+  "website": "emergent.sh",
+  "stage": "ab",
+  "slugs": [
+   "emergentlabsinc"
+  ]
+ },
+ {
+  "name": "Termgrid",
+  "website": "termgrid.com",
+  "stage": "und",
+  "slugs": [
+   "termgrid"
+  ]
+ },
+ {
+  "name": "Zeta",
+  "website": "zeta.tech",
+  "stage": "late",
+  "slugs": [
+   "zeta"
+  ]
+ },
+ {
+  "name": "Pine Labs",
+  "website": "pinelabs.com",
+  "stage": "pub",
+  "slugs": [
+   "pinelabs"
+  ]
+ },
+ {
+  "name": "Jupiter",
+  "website": "jupiter.money",
+  "stage": "late",
+  "slugs": [
+   "jupiter",
+   "jupitermoney"
+  ]
+ },
+ {
+  "name": "Fi Money",
+  "website": "fi.money",
+  "stage": "late",
+  "slugs": [
+   "epifi",
+   "fi"
+  ]
+ },
+ {
+  "name": "Slice",
+  "website": "sliceit.com",
+  "stage": "late",
+  "slugs": [
+   "slice",
+   "sliceit"
+  ]
+ },
+ {
+  "name": "OneCard",
+  "website": "getonecard.app",
+  "stage": "late",
+  "slugs": [
+   "onecard",
+   "fpl"
+  ]
+ },
+ {
+  "name": "Upstox",
+  "website": "upstox.com",
+  "stage": "late",
+  "slugs": [
+   "upstox"
+  ]
+ },
+ {
+  "name": "INDmoney",
+  "website": "indmoney.com",
+  "stage": "late",
+  "slugs": [
+   "indmoney"
+  ]
+ },
+ {
+  "name": "Dezerv",
+  "website": "dezerv.in",
+  "stage": "ab",
+  "slugs": [
+   "dezerv"
+  ]
+ },
+ {
+  "name": "Jar",
+  "website": "myjar.app",
+  "stage": "late",
+  "slugs": [
+   "jar",
+   "myjar"
+  ]
+ },
+ {
+  "name": "Navi",
+  "website": "navi.com",
+  "stage": "late",
+  "slugs": [
+   "navi",
+   "navitechnologies"
+  ]
+ },
+ {
+  "name": "Juspay",
+  "website": "juspay.in",
+  "stage": "late",
+  "slugs": [
+   "juspay"
+  ]
+ },
+ {
+  "name": "Perfios",
+  "website": "perfios.com",
+  "stage": "late",
+  "slugs": [
+   "perfios"
+  ]
+ },
+ {
+  "name": "Signzy",
+  "website": "signzy.com",
+  "stage": "ab",
+  "slugs": [
+   "signzy"
+  ]
+ },
+ {
+  "name": "BharatPe",
+  "website": "bharatpe.com",
+  "stage": "late",
+  "slugs": [
+   "bharatpe"
+  ]
+ },
+ {
+  "name": "Acko",
+  "website": "acko.com",
+  "stage": "late",
+  "slugs": [
+   "acko"
+  ]
+ },
+ {
+  "name": "Ditto Insurance",
+  "website": "joinditto.in",
+  "stage": "und",
+  "slugs": [
+   "ditto",
+   "joinditto"
+  ]
+ },
+ {
+  "name": "Kiwi",
+  "website": "gokiwi.in",
+  "stage": "ab",
+  "slugs": [
+   "kiwi",
+   "gokiwi"
+  ]
+ },
+ {
+  "name": "Fyers",
+  "website": "fyers.in",
+  "stage": "und",
+  "slugs": [
+   "fyers"
+  ]
+ },
+ {
+  "name": "Stable Money",
+  "website": "stablemoney.in",
+  "stage": "ab",
+  "slugs": [
+   "stablemoney"
+  ]
+ },
+ {
+  "name": "Scapia",
+  "website": "scapia.cards",
+  "stage": "ab",
+  "slugs": [
+   "scapia"
+  ]
+ },
+ {
+  "name": "Atlan",
+  "website": "atlan.com",
+  "stage": "late",
+  "slugs": [
+   "atlan"
+  ]
+ },
+ {
+  "name": "Sarvam AI",
+  "website": "sarvam.ai",
+  "stage": "ab",
+  "slugs": [
+   "sarvam",
+   "sarvamai"
+  ]
+ },
+ {
+  "name": "Hasura",
+  "website": "hasura.io",
+  "stage": "late",
+  "slugs": [
+   "hasura"
+  ]
+ },
+ {
+  "name": "Composio",
+  "website": "composio.dev",
+  "stage": "ab",
+  "slugs": [
+   "composio"
+  ]
+ },
+ {
+  "name": "Rocket",
+  "website": "rocket.new",
+  "stage": "ab",
+  "slugs": [
+   "rocket",
+   "rocketnew"
+  ]
+ },
+ {
+  "name": "Simplismart",
+  "website": "simplismart.ai",
+  "stage": "ab",
+  "slugs": [
+   "simplismart"
+  ]
+ },
+ {
+  "name": "Observe.AI",
+  "website": "observe.ai",
+  "stage": "late",
+  "slugs": [
+   "observeai",
+   "observe-ai"
+  ]
+ },
+ {
+  "name": "Yellow.ai",
+  "website": "yellow.ai",
+  "stage": "late",
+  "slugs": [
+   "yellowai",
+   "yellow"
+  ]
+ },
+ {
+  "name": "Uniphore",
+  "website": "uniphore.com",
+  "stage": "late",
+  "slugs": [
+   "uniphore"
+  ]
+ },
+ {
+  "name": "Gupshup",
+  "website": "gupshup.io",
+  "stage": "late",
+  "slugs": [
+   "gupshup"
+  ]
+ },
+ {
+  "name": "Exotel",
+  "website": "exotel.com",
+  "stage": "late",
+  "slugs": [
+   "exotel"
+  ]
+ },
+ {
+  "name": "Plivo",
+  "website": "plivo.com",
+  "stage": "und",
+  "slugs": [
+   "plivo"
+  ]
+ },
+ {
+  "name": "Hevo Data",
+  "website": "hevodata.com",
+  "stage": "ab",
+  "slugs": [
+   "hevodata",
+   "hevo"
+  ]
+ },
+ {
+  "name": "Mindtickle",
+  "website": "mindtickle.com",
+  "stage": "late",
+  "slugs": [
+   "mindtickle"
+  ]
+ },
+ {
+  "name": "Whatfix",
+  "website": "whatfix.com",
+  "stage": "late",
+  "slugs": [
+   "whatfix"
+  ]
+ },
+ {
+  "name": "CleverTap",
+  "website": "clevertap.com",
+  "stage": "late",
+  "slugs": [
+   "clevertap"
+  ]
+ },
+ {
+  "name": "MoEngage",
+  "website": "moengage.com",
+  "stage": "late",
+  "slugs": [
+   "moengage"
+  ]
+ },
+ {
+  "name": "Darwinbox",
+  "website": "darwinbox.com",
+  "stage": "late",
+  "slugs": [
+   "darwinbox"
+  ]
+ },
+ {
+  "name": "Innovaccer",
+  "website": "innovaccer.com",
+  "stage": "late",
+  "slugs": [
+   "innovaccer"
+  ]
+ },
+ {
+  "name": "Druva",
+  "website": "druva.com",
+  "stage": "late",
+  "slugs": [
+   "druva"
+  ]
+ },
+ {
+  "name": "DevRev",
+  "website": "devrev.ai",
+  "stage": "ab",
+  "slugs": [
+   "devrev"
+  ]
+ },
+ {
+  "name": "Rippling India",
+  "website": "rippling.com",
+  "stage": "late",
+  "slugs": [
+   "rippling"
+  ]
+ },
+ {
+  "name": "Sprinto",
+  "website": "sprinto.com",
+  "stage": "ab",
+  "slugs": [
+   "sprinto"
+  ]
+ },
+ {
+  "name": "Spyne",
+  "website": "spyne.ai",
+  "stage": "ab",
+  "slugs": [
+   "spyne"
+  ]
+ },
+ {
+  "name": "Leena AI",
+  "website": "leena.ai",
+  "stage": "ab",
+  "slugs": [
+   "leenaai",
+   "leena"
+  ]
+ },
+ {
+  "name": "Enterpret",
+  "website": "enterpret.com",
+  "stage": "ab",
+  "slugs": [
+   "enterpret"
+  ]
+ },
+ {
+  "name": "Glean India",
+  "website": "glean.com",
+  "stage": "late",
+  "slugs": [
+   "gleanwork",
+   "glean"
+  ]
+ },
+ {
+  "name": "Unacademy Graphy",
+  "website": "graphy.com",
+  "stage": "und",
+  "slugs": [
+   "graphy"
+  ]
+ },
+ {
+  "name": "LambdaTest",
+  "website": "lambdatest.com",
+  "stage": "late",
+  "slugs": [
+   "lambdatest"
+  ]
+ },
+ {
+  "name": "Haptik",
+  "website": "haptik.ai",
+  "stage": "acq",
+  "slugs": [
+   "haptik"
+  ]
+ },
+ {
+  "name": "Zepto",
+  "website": "zeptonow.com",
+  "stage": "late",
+  "slugs": [
+   "zepto",
+   "zeptonow"
+  ]
+ },
+ {
+  "name": "Rapido",
+  "website": "rapido.bike",
+  "stage": "late",
+  "slugs": [
+   "rapido"
+  ]
+ },
+ {
+  "name": "Swiggy",
+  "website": "swiggy.com",
+  "stage": "pub",
+  "slugs": [
+   "swiggy"
+  ]
+ },
+ {
+  "name": "Dream11",
+  "website": "dream11.com",
+  "stage": "late",
+  "slugs": [
+   "dream11",
+   "dreamsports"
+  ]
+ },
+ {
+  "name": "ShareChat",
+  "website": "sharechat.com",
+  "stage": "late",
+  "slugs": [
+   "sharechat",
+   "mohalla"
+  ]
+ },
+ {
+  "name": "Licious",
+  "website": "licious.in",
+  "stage": "late",
+  "slugs": [
+   "licious"
+  ]
+ },
+ {
+  "name": "Pocket FM",
+  "website": "pocketfm.com",
+  "stage": "late",
+  "slugs": [
+   "pocketfm"
+  ]
+ },
+ {
+  "name": "Kuku FM",
+  "website": "kukufm.com",
+  "stage": "ab",
+  "slugs": [
+   "kukufm"
+  ]
+ },
+ {
+  "name": "Ultrahuman",
+  "website": "ultrahuman.com",
+  "stage": "ab",
+  "slugs": [
+   "ultrahuman"
+  ]
+ },
+ {
+  "name": "Lenskart",
+  "website": "lenskart.com",
+  "stage": "pub",
+  "slugs": [
+   "lenskart"
+  ]
+ },
+ {
+  "name": "Urban Company",
+  "website": "urbancompany.com",
+  "stage": "pub",
+  "slugs": [
+   "urbancompany",
+   "urbanclap"
+  ]
+ },
+ {
+  "name": "Cars24",
+  "website": "cars24.com",
+  "stage": "late",
+  "slugs": [
+   "cars24"
+  ]
+ },
+ {
+  "name": "Park+",
+  "website": "parkplus.io",
+  "stage": "late",
+  "slugs": [
+   "parkplus"
+  ]
+ },
+ {
+  "name": "Porter",
+  "website": "porter.in",
+  "stage": "late",
+  "slugs": [
+   "porter"
+  ]
+ },
+ {
+  "name": "Shiprocket",
+  "website": "shiprocket.in",
+  "stage": "late",
+  "slugs": [
+   "shiprocket"
+  ]
+ },
+ {
+  "name": "Pepperfry",
+  "website": "pepperfry.com",
+  "stage": "late",
+  "slugs": [
+   "pepperfry"
+  ]
+ },
+ {
+  "name": "Livspace",
+  "website": "livspace.com",
+  "stage": "late",
+  "slugs": [
+   "livspace"
+  ]
+ },
+ {
+  "name": "NoBroker",
+  "website": "nobroker.in",
+  "stage": "late",
+  "slugs": [
+   "nobroker"
+  ]
+ },
+ {
+  "name": "CityMall",
+  "website": "citymall.live",
+  "stage": "late",
+  "slugs": [
+   "citymall"
+  ]
+ },
+ {
+  "name": "Apna",
+  "website": "apna.co",
+  "stage": "late",
+  "slugs": [
+   "apna",
+   "apnaco"
+  ]
+ },
+ {
+  "name": "Rebel Foods",
+  "website": "rebelfoods.com",
+  "stage": "late",
+  "slugs": [
+   "rebelfoods"
+  ]
+ },
+ {
+  "name": "Snabbit",
+  "website": "snabbit.co",
+  "stage": "ab",
+  "slugs": [
+   "snabbit"
+  ]
+ },
+ {
+  "name": "Pronto",
+  "website": "pronto.in",
+  "stage": "pre",
+  "slugs": [
+   "pronto"
+  ]
+ },
+ {
+  "name": "Blinkit",
+  "website": "blinkit.com",
+  "stage": "acq",
+  "slugs": [
+   "blinkit"
+  ]
+ },
+ {
+  "name": "Cuemath",
+  "website": "cuemath.com",
+  "stage": "late",
+  "slugs": [
+   "cuemath"
+  ]
+ },
+ {
+  "name": "Scaler",
+  "website": "scaler.com",
+  "stage": "late",
+  "slugs": [
+   "scaler",
+   "interviewbit"
+  ]
+ },
+ {
+  "name": "upGrad",
+  "website": "upgrad.com",
+  "stage": "late",
+  "slugs": [
+   "upgrad"
+  ]
+ },
+ {
+  "name": "Teachmint",
+  "website": "teachmint.com",
+  "stage": "ab",
+  "slugs": [
+   "teachmint"
+  ]
+ },
+ {
+  "name": "Toddle",
+  "website": "toddleapp.com",
+  "stage": "ab",
+  "slugs": [
+   "toddle"
+  ]
+ },
+ {
+  "name": "Eruditus",
+  "website": "eruditus.com",
+  "stage": "late",
+  "slugs": [
+   "eruditus"
+  ]
+ },
+ {
+  "name": "PhysicsWallah",
+  "website": "pw.live",
+  "stage": "late",
+  "slugs": [
+   "physicswallah",
+   "pw"
+  ]
+ },
+ {
+  "name": "Practo",
+  "website": "practo.com",
+  "stage": "late",
+  "slugs": [
+   "practo"
+  ]
+ },
+ {
+  "name": "Pristyn Care",
+  "website": "pristyncare.com",
+  "stage": "late",
+  "slugs": [
+   "pristyncare"
+  ]
+ },
+ {
+  "name": "HealthifyMe",
+  "website": "healthifyme.com",
+  "stage": "late",
+  "slugs": [
+   "healthifyme"
+  ]
+ },
+ {
+  "name": "Cult.fit",
+  "website": "cult.fit",
+  "stage": "late",
+  "slugs": [
+   "cultfit",
+   "curefit"
+  ]
+ },
+ {
+  "name": "Qure.ai",
+  "website": "qure.ai",
+  "stage": "late",
+  "slugs": [
+   "qureai",
+   "qure"
+  ]
+ },
+ {
+  "name": "Even Healthcare",
+  "website": "even.in",
+  "stage": "ab",
+  "slugs": [
+   "even",
+   "evenhealthcare"
+  ]
+ },
+ {
+  "name": "Onsurity",
+  "website": "onsurity.com",
+  "stage": "ab",
+  "slugs": [
+   "onsurity"
+  ]
+ },
+ {
+  "name": "Unstop",
+  "website": "unstop.com",
+  "stage": "ab",
+  "slugs": [
+   "unstop"
+  ]
+ },
+ {
+  "name": "Pixxel",
+  "website": "pixxel.space",
+  "stage": "ab",
+  "slugs": [
+   "pixxel"
+  ]
+ },
+ {
+  "name": "Digantara",
+  "website": "digantara.co.in",
+  "stage": "ab",
+  "slugs": [
+   "digantara"
+  ]
+ },
+ {
+  "name": "Agnikul",
+  "website": "agnikul.in",
+  "stage": "ab",
+  "slugs": [
+   "agnikul"
+  ]
+ },
+ {
+  "name": "Exponent Energy",
+  "website": "exponent.energy",
+  "stage": "ab",
+  "slugs": [
+   "exponentenergy",
+   "exponent"
+  ]
+ },
+ {
+  "name": "Ather Energy",
+  "website": "atherenergy.com",
+  "stage": "pub",
+  "slugs": [
+   "atherenergy",
+   "ather"
+  ]
+ },
+ {
+  "name": "Zetwerk",
+  "website": "zetwerk.com",
+  "stage": "late",
+  "slugs": [
+   "zetwerk"
+  ]
+ },
+ {
+  "name": "Infra.Market",
+  "website": "infra.market",
+  "stage": "late",
+  "slugs": [
+   "inframarket"
+  ]
+ },
+ {
+  "name": "Log9",
+  "website": "log9materials.com",
+  "stage": "ab",
+  "slugs": [
+   "log9"
+  ]
+ },
+ {
+  "name": "CynLr",
+  "website": "cynlr.com",
+  "stage": "pre",
+  "slugs": [
+   "cynlr"
+  ]
+ },
+ {
+  "name": "Sedemac",
+  "website": "sedemac.com",
+  "stage": "late",
+  "slugs": [
+   "sedemac"
+  ]
+ }
+]
