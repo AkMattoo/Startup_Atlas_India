@@ -3,13 +3,15 @@
   "name": "CRED",
   "slug": "cred",
   "website": "cred.club",
-  "stage": "late"
+  "stage": "late",
+  "ats": "lever"
  },
  {
   "name": "Meesho",
   "slug": "meesho",
   "website": "meesho.com",
-  "stage": "pub"
+  "stage": "pub",
+  "ats": "lever"
  },
  {
   "name": "PhonePe",
@@ -54,7 +56,8 @@
   "name": "Unacademy",
   "slug": "unacademy",
   "website": "unacademy.com",
-  "stage": "late"
+  "stage": "late",
+  "ats": "smartrecruiters"
  },
  {
   "name": "Spinny",

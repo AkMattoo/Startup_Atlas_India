@@ -1911,5 +1911,265 @@
   "sector": "",
   "website": "razorpay.com",
   "careersOnly": false
+ },
+ {
+  "id": "bengaluru:gushwork",
+  "city": "bengaluru",
+  "name": "Gushwork",
+  "area": "",
+  "stage": "pre",
+  "sector": "",
+  "website": "gushwork.ai",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:emergent",
+  "city": "bengaluru",
+  "name": "Emergent",
+  "area": "",
+  "stage": "ab",
+  "sector": "",
+  "website": "emergent.sh",
+  "careersOnly": false
+ },
+ {
+  "id": "hyderabad:zeta",
+  "city": "hyderabad",
+  "name": "Zeta",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "zeta.tech",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:zeta",
+  "city": "bengaluru",
+  "name": "Zeta",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "zeta.tech",
+  "careersOnly": false
+ },
+ {
+  "id": "mumbai:zeta",
+  "city": "mumbai",
+  "name": "Zeta",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "zeta.tech",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:100ms",
+  "city": "bengaluru",
+  "name": "100ms",
+  "area": "",
+  "stage": "ab",
+  "sector": "",
+  "website": "100ms.live",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:sarvam-ai",
+  "city": "bengaluru",
+  "name": "Sarvam AI",
+  "area": "",
+  "stage": "ab",
+  "sector": "",
+  "website": "sarvam.ai",
+  "careersOnly": false
+ },
+ {
+  "id": "delhi:sarvam-ai",
+  "city": "delhi",
+  "name": "Sarvam AI",
+  "area": "",
+  "stage": "ab",
+  "sector": "",
+  "website": "sarvam.ai",
+  "careersOnly": false
+ },
+ {
+  "id": "mumbai:sarvam-ai",
+  "city": "mumbai",
+  "name": "Sarvam AI",
+  "area": "",
+  "stage": "ab",
+  "sector": "",
+  "website": "sarvam.ai",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:observe-ai",
+  "city": "bengaluru",
+  "name": "Observe.AI",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "observe.ai",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:mindtickle",
+  "city": "bengaluru",
+  "name": "Mindtickle",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "mindtickle.com",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:hevo-data",
+  "city": "bengaluru",
+  "name": "Hevo Data",
+  "area": "",
+  "stage": "ab",
+  "sector": "",
+  "website": "hevodata.com",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:devrev",
+  "city": "bengaluru",
+  "name": "DevRev",
+  "area": "",
+  "stage": "ab",
+  "sector": "",
+  "website": "devrev.ai",
+  "careersOnly": false
+ },
+ {
+  "id": "mumbai:devrev",
+  "city": "mumbai",
+  "name": "DevRev",
+  "area": "",
+  "stage": "ab",
+  "sector": "",
+  "website": "devrev.ai",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:glean-india",
+  "city": "bengaluru",
+  "name": "Glean India",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "glean.com",
+  "careersOnly": false
+ },
+ {
+  "id": "chennai:swiggy",
+  "city": "chennai",
+  "name": "Swiggy",
+  "area": "",
+  "stage": "pub",
+  "sector": "",
+  "website": "swiggy.com",
+  "careersOnly": false
+ },
+ {
+  "id": "delhi:swiggy",
+  "city": "delhi",
+  "name": "Swiggy",
+  "area": "Noida",
+  "stage": "pub",
+  "sector": "",
+  "website": "swiggy.com",
+  "careersOnly": false
+ },
+ {
+  "id": "mumbai:swiggy",
+  "city": "mumbai",
+  "name": "Swiggy",
+  "area": "",
+  "stage": "pub",
+  "sector": "",
+  "website": "swiggy.com",
+  "careersOnly": false
+ },
+ {
+  "id": "hyderabad:swiggy",
+  "city": "hyderabad",
+  "name": "Swiggy",
+  "area": "",
+  "stage": "pub",
+  "sector": "",
+  "website": "swiggy.com",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:leena-ai",
+  "city": "bengaluru",
+  "name": "Leena AI",
+  "area": "",
+  "stage": "ab",
+  "sector": "",
+  "website": "leena.ai",
+  "careersOnly": false
+ },
+ {
+  "id": "gurugram:leena-ai",
+  "city": "gurugram",
+  "name": "Leena AI",
+  "area": "",
+  "stage": "ab",
+  "sector": "",
+  "website": "leena.ai",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:apna",
+  "city": "bengaluru",
+  "name": "Apna",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "apna.co",
+  "careersOnly": false
+ },
+ {
+  "id": "delhi:apna",
+  "city": "delhi",
+  "name": "Apna",
+  "area": "Noida",
+  "stage": "late",
+  "sector": "",
+  "website": "apna.co",
+  "careersOnly": false
+ },
+ {
+  "id": "gurugram:apna",
+  "city": "gurugram",
+  "name": "Apna",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "apna.co",
+  "careersOnly": false
+ },
+ {
+  "id": "mumbai:apna",
+  "city": "mumbai",
+  "name": "Apna",
+  "area": "",
+  "stage": "late",
+  "sector": "",
+  "website": "apna.co",
+  "careersOnly": false
+ },
+ {
+  "id": "bengaluru:cynlr",
+  "city": "bengaluru",
+  "name": "CynLr",
+  "area": "",
+  "stage": "pre",
+  "sector": "",
+  "website": "cynlr.com",
+  "careersOnly": false
  }
 ]
