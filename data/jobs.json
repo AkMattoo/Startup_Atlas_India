@@ -982,7 +982,7 @@
    "city": "delhi",
    "companyId": "delhi:cred",
    "company": "CRED",
-   "title": "regional collection manager (Delhi) - flows",
+   "title": "Regional Collection Manager (Delhi) - Flows",
    "area": "",
    "type": "fulltime",
    "domain": "ops",
@@ -994,6 +994,7 @@
    "lng": null
   },
   {
+<<<<<<< HEAD
    "id": "Careers page-meesho-senior-manager-fne-bengaluru",
    "city": "bengaluru",
    "companyId": "bengaluru:meesho",
@@ -1026,6 +1027,8 @@
    "lng": null
   },
   {
+=======
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "id": "indeed-aajnv7mvkfnp",
    "city": "bengaluru",
    "companyId": "bengaluru:appsforbharat",
@@ -1138,6 +1141,7 @@
    "lng": null
   },
   {
+<<<<<<< HEAD
    "id": "indeed-aa4cy96grq8v",
    "city": "delhi",
    "companyId": "delhi:growqr",
@@ -1186,6 +1190,8 @@
    "lng": null
   },
   {
+=======
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "id": "Careers page-meesho-manager-m-a-bengaluru",
    "city": "bengaluru",
    "companyId": "bengaluru:meesho",
@@ -1986,6 +1992,7 @@
    "lng": null
   },
   {
+<<<<<<< HEAD
    "id": "Careers page-meesho-senior-manager-coe-bengaluru",
    "city": "bengaluru",
    "companyId": "bengaluru:meesho",
@@ -2018,6 +2025,8 @@
    "lng": null
   },
   {
+=======
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "id": "indeed-aampdrgdnjbj",
    "city": "bengaluru",
    "companyId": "bengaluru:lincode",
@@ -2146,6 +2155,41 @@
    "lng": null
   },
   {
+<<<<<<< HEAD
+=======
+   "id": "Careers page-cred-business-category-lead-upi-bbps-bengaluru",
+   "city": "bengaluru",
+   "companyId": "bengaluru:cred",
+   "company": "CRED",
+   "title": "Business Category Lead – UPI + BBPS",
+   "area": "",
+   "type": "fulltime",
+   "domain": "ops",
+   "posted": "2026-11-18",
+   "url": "https://jobs.lever.co/cred/78ee55e7-8b44-4ffc-a566-ab404eeac1ab",
+   "source": "Careers page",
+   "salary": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "Careers page-meesho-assistant-manager-performance-marketing-kirana-club-bengaluru",
+   "city": "bengaluru",
+   "companyId": "bengaluru:meesho",
+   "company": "Meesho",
+   "title": "Assistant Manager - Performance Marketing (Kirana Club)",
+   "area": "",
+   "type": "fulltime",
+   "domain": "mkt",
+   "posted": "2026-11-18",
+   "url": "https://jobs.lever.co/meesho/7fe37a31-7f4e-4c35-a79f-456142583666",
+   "source": "Careers page",
+   "salary": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "id": "Careers page-meesho-assistant-program-manager-catalog-kirana-club-bengaluru",
    "city": "bengaluru",
    "companyId": "bengaluru:meesho",
@@ -2258,6 +2302,7 @@
    "lng": null
   },
   {
+<<<<<<< HEAD
    "id": "Careers page-nium-analyst-sales-operation-mumbai",
    "city": "mumbai",
    "companyId": "mumbai:nium",
@@ -2274,6 +2319,8 @@
    "lng": null
   },
   {
+=======
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "id": "indeed-aacyym27v722",
    "city": "bengaluru",
    "companyId": "bengaluru:appsforbharat",
@@ -2322,6 +2369,7 @@
    "lng": null
   },
   {
+<<<<<<< HEAD
    "id": "Careers page-meesho-cluster-head-security-investigation-hyderabad",
    "city": "hyderabad",
    "companyId": "hyderabad:meesho",
@@ -2332,6 +2380,18 @@
    "domain": "ops",
    "posted": "2026-11-13",
    "url": "https://jobs.lever.co/meesho/ccbd7b1c-35e5-4eee-a7cb-5704eed09897",
+=======
+   "id": "Careers page-meesho-product-manager-ii-dau-labs-bengaluru",
+   "city": "bengaluru",
+   "companyId": "bengaluru:meesho",
+   "company": "Meesho",
+   "title": "Product Manager II - DAU Labs",
+   "area": "",
+   "type": "fulltime",
+   "domain": "prod",
+   "posted": "2026-11-16",
+   "url": "https://jobs.lever.co/meesho/ee1aa9f3-e5a1-4488-93fb-963127eebe0c",
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "source": "Careers page",
    "salary": null,
    "lat": null,
@@ -2418,22 +2478,6 @@
    "lng": null
   },
   {
-   "id": "Careers page-meesho-assistant-manager-hr-hrbp-bengaluru",
-   "city": "bengaluru",
-   "companyId": "bengaluru:meesho",
-   "company": "Meesho",
-   "title": "Assistant Manager HR : HRBP",
-   "area": "",
-   "type": "fulltime",
-   "domain": "ops",
-   "posted": "2026-11-12",
-   "url": "https://jobs.lever.co/meesho/3ee032da-ddff-4eb3-8bf6-14818b935920",
-   "source": "Careers page",
-   "salary": null,
-   "lat": null,
-   "lng": null
-  },
-  {
    "id": "indeed-aacqjq48rntk",
    "city": "gurugram",
    "companyId": "gurugram:zippee",
@@ -2470,7 +2514,7 @@
    "city": "bengaluru",
    "companyId": "bengaluru:cred",
    "company": "CRED",
-   "title": "product design",
+   "title": "Product Design",
    "area": "",
    "type": "fulltime",
    "domain": "des",
@@ -2502,7 +2546,7 @@
    "city": "bengaluru",
    "companyId": "bengaluru:cred",
    "company": "CRED",
-   "title": "fraud analytics engineer",
+   "title": "Fraud Analytics Engineer",
    "area": "",
    "type": "fulltime",
    "domain": "data",
@@ -2525,22 +2569,6 @@
    "posted": "2026-11-05",
    "url": "https://to.indeed.com/aaq9lc8ksq8q",
    "source": "Indeed (snapshot 6 Dec 2026)",
-   "salary": null,
-   "lat": null,
-   "lng": null
-  },
-  {
-   "id": "Careers page-meesho-deputy-manager-fp-a-bengaluru",
-   "city": "bengaluru",
-   "companyId": "bengaluru:meesho",
-   "company": "Meesho",
-   "title": "Deputy Manager- FP&A",
-   "area": "",
-   "type": "fulltime",
-   "domain": "ops",
-   "posted": "2026-11-04",
-   "url": "https://jobs.lever.co/meesho/82bbfe26-92b4-4c45-a909-563b5a9db6be",
-   "source": "Careers page",
    "salary": null,
    "lat": null,
    "lng": null
@@ -2610,6 +2638,7 @@
    "lng": null
   },
   {
+<<<<<<< HEAD
    "id": "Careers page-meesho-product-manager-i-bengaluru",
    "city": "bengaluru",
    "companyId": "bengaluru:meesho",
@@ -2674,6 +2703,8 @@
    "lng": null
   },
   {
+=======
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "id": "indeed-aay467hrthff",
    "city": "bengaluru",
    "companyId": "bengaluru:enterpret",
@@ -2710,7 +2741,7 @@
    "city": "bengaluru",
    "companyId": "bengaluru:cred",
    "company": "CRED",
-   "title": "issuance growth lead",
+   "title": "Issuance Growth Lead",
    "area": "",
    "type": "fulltime",
    "domain": "mkt",
@@ -2866,6 +2897,7 @@
    "lng": null
   },
   {
+<<<<<<< HEAD
    "id": "Careers page-meesho-cluster-head-last-mile-bengaluru",
    "city": "bengaluru",
    "companyId": "bengaluru:meesho",
@@ -3069,11 +3101,25 @@
    "posted": "2026-09-17",
    "url": "https://job-boards.greenhouse.io/blenheimchalcotindia/jobs/8007068",
    "source": "Careers page",
+=======
+   "id": "indeed-aanhpgfx9jkm",
+   "city": "delhi",
+   "companyId": "delhi:diro-labs",
+   "company": "Diro Labs",
+   "title": "AI DevOps Engineer",
+   "area": "",
+   "type": "fulltime",
+   "domain": "eng",
+   "posted": "2026-10-13",
+   "url": "https://to.indeed.com/aanhpgfx9jkm",
+   "source": "Indeed (snapshot 6 Dec 2026)",
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "salary": null,
    "lat": null,
    "lng": null
   },
   {
+<<<<<<< HEAD
    "id": "Careers page-blenheim-chalcot-india-ai-application-packaging-engineer-mumbai",
    "city": "mumbai",
    "companyId": "mumbai:blenheim-chalcot-india",
@@ -3085,11 +3131,25 @@
    "posted": "2026-09-15",
    "url": "https://job-boards.greenhouse.io/blenheimchalcotindia/jobs/7699027",
    "source": "Careers page",
+=======
+   "id": "indeed-aa9dwgsxyv4c",
+   "city": "delhi",
+   "companyId": "delhi:cocolevio",
+   "company": "Cocolevio",
+   "title": "Product AI Full Stack Engineer",
+   "area": "Noida",
+   "type": "fulltime",
+   "domain": "eng",
+   "posted": "2026-10-12",
+   "url": "https://to.indeed.com/aa9dwgsxyv4c",
+   "source": "Indeed (snapshot 6 Dec 2026)",
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "salary": null,
    "lat": null,
    "lng": null
   },
   {
+<<<<<<< HEAD
    "id": "Careers page-meesho-manager-gtm-sales-meesho-ai-services-mas-bengaluru",
    "city": "bengaluru",
    "companyId": "bengaluru:meesho",
@@ -3101,11 +3161,25 @@
    "posted": "2026-09-12",
    "url": "https://jobs.lever.co/meesho/9401d014-8199-4861-8f65-42fda8160e0c",
    "source": "Careers page",
+=======
+   "id": "indeed-aanpgfpbhzyx",
+   "city": "chennai",
+   "companyId": "chennai:techsol-engineers",
+   "company": "Techsol Engineers",
+   "title": "MERN Stack Intern",
+   "area": "",
+   "type": "internship",
+   "domain": "eng",
+   "posted": "2026-10-12",
+   "url": "https://to.indeed.com/aanpgfpbhzyx",
+   "source": "Indeed (snapshot 6 Dec 2026)",
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "salary": null,
    "lat": null,
    "lng": null
   },
   {
+<<<<<<< HEAD
    "id": "Careers page-meesho-manager-business-finance-bengaluru",
    "city": "bengaluru",
    "companyId": "bengaluru:meesho",
@@ -3116,6 +3190,18 @@
    "domain": "fin",
    "posted": "2026-09-08",
    "url": "https://jobs.lever.co/meesho/9ea9d243-e5fd-4306-8289-6e62a0e2b922",
+=======
+   "id": "Careers page-cred-credit-card-bill-payments-growth-bengaluru",
+   "city": "bengaluru",
+   "companyId": "bengaluru:cred",
+   "company": "CRED",
+   "title": "Credit Card Bill Payments Growth",
+   "area": "",
+   "type": "fulltime",
+   "domain": "fin",
+   "posted": "2026-09-24",
+   "url": "https://jobs.lever.co/cred/b3fdba2a-802c-4e03-b445-5284c5e3c157",
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
    "source": "Careers page",
    "salary": null,
    "lat": null,
@@ -3126,7 +3212,7 @@
    "city": "hyderabad",
    "companyId": "hyderabad:cred",
    "company": "CRED",
-   "title": "area collections manager hyderabad -flows",
+   "title": "Area Collections Manager Hyderabad -flows",
    "area": "",
    "type": "fulltime",
    "domain": "ops",
@@ -3136,6 +3222,7 @@
    "salary": null,
    "lat": null,
    "lng": null
+<<<<<<< HEAD
   },
   {
    "id": "Careers page-cred-area-collections-manager-pune-recoveries-mumbai",
@@ -3664,6 +3751,8 @@
    "salary": null,
    "lat": null,
    "lng": null
+=======
+>>>>>>> 1c69abc (Fix pin popups, clean job data, improve phone layout, update deps)
   }
  ]
 }

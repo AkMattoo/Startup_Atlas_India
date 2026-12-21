@@ -83,6 +83,8 @@ How the refresh behaves:
 - It leaves out big corporates, IT services firms and staffing agencies (`BLOCK` in the script). Add names there when one slips through.
 - It drops search results older than 30 days and hand-added roles older than 60 days. Career page roles are always current.
 - If every source fails, it leaves your data untouched.
+- It leaves out leadership roles (director, principal, head of, VP, engineering manager and similar), roles whose title names a city other than the one they're listed under, and career-page roles older than 120 days. It keeps at most 12 roles per company per city, newest first, so one big company can't fill the map. These rules live in `scripts/job-rules.mjs`.
+- To apply the same rules to the data you already have without fetching anything, run `npm run clean-jobs`.
 - It adds new companies with stage "Undisclosed". Fill in `stage`, `area` and `website` in `data/companies.json` to get the right logo, pin and stage.
 
 ## Resume matching
@@ -129,5 +131,3 @@ Logos come from Google's public favicon service, using each company's `website`.
 ## Credits
 
 Map data © OpenStreetMap contributors, tiles © CARTO. Ward boundaries come from DataMeet's Municipal Spatial Data (ODbL). Gurugram and Noida use Census 2011 district outlines.
-#   S t a r t u p _ A t l a s _ I n d i a  
- 

@@ -31,6 +31,8 @@ const TOTALS = {
   roles: JOBS.length,
   interns: JOBS.filter((j) => j.type === "internship").length,
 };
+// on phones, the list under the map shows this many startups until "Show all" is tapped (matches .side CSS)
+const PHONE_LIST = 8;
 const latest = (r: Row) => r.jobs.reduce((m, j) => (j.posted > m ? j.posted : m), "");
 
 export default function Explorer() {
@@ -39,6 +41,9 @@ export default function Explorer() {
   const [sort, setSort] = useState<Sort>("roles");
   const [f, setF] = useState<Filters>(EMPTY);
   const [sel, setSel] = useState<string | null>(null);
+  // phone only: the filter panel starts folded, and the startup list starts short
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [listAll, setListAll] = useState(false);
   const [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
   const [profile, setProfileState] = useState<Profile | null>(null);
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
@@ -76,7 +81,8 @@ export default function Explorer() {
   }, []);
   useEffect(() => { try { localStorage.setItem("sjm-filters", JSON.stringify({ f, view, sort })); } catch {} }, [f, view, sort]);
   useEffect(() => { document.querySelector(`.cb[data-k="${city}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" }); }, [city]);
-  const pickCity = (c: CityKey) => { setCity(c); setSel(null); setF((o) => ({ ...o, area: "all" })); history.replaceState(null, "", "#" + c); };
+  const pickCity = (c: CityKey) => { setCity(c); setSel(null); setListAll(false); setF((o) => ({ ...o, area: "all" })); history.replaceState(null, "", "#" + c); };
+  const showUnlisted = () => { setListAll(true); setTimeout(() => document.getElementById("offhead")?.scrollIntoView({ behavior: "smooth" }), 50); };
 
   const jobOk = useCallback((j: Job) => {
     if (f.dom !== "all" && j.domain !== f.dom) return false;
@@ -188,11 +194,14 @@ export default function Explorer() {
         </div>
       </header>
 
-      {(view === "map" || view === "grid") && <div className="bar"><div>
+      {(view === "map" || view === "grid") && <div className={"bar" + (filtersOpen ? " open" : "")}><div>
         <div className="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
           <input type="search" placeholder="Search startup, sector or role" aria-label="Search" value={f.q} onChange={(e) => set({ q: e.target.value })} />
         </div>
+        <button className="ftog" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((o) => !o)}>
+          Filters{active > (f.q ? 1 : 0) ? ` (${active - (f.q ? 1 : 0)})` : ""} <span aria-hidden="true">{filtersOpen ? "▴" : "▾"}</span>
+        </button>
         <select aria-label="Area" value={f.area} onChange={(e) => set({ area: e.target.value })}>
           <option value="all">All areas</option>
           {areas.map((a) => <option key={a}>{a}</option>)}
@@ -250,13 +259,16 @@ export default function Explorer() {
 
         {view === "map" && (
           <section className="mapv">
-            <div className="mapbox"><MapView city={city} rows={rows} selected={sel} onSelect={onSelect} focus={focus} newIds={newIds} /></div>
-            <aside className="side" aria-label="Startups">
+            <div className="mapbox"><MapView city={city} rows={rows} selected={sel} onSelect={onSelect} focus={focus} newIds={newIds} onShowUnlisted={showUnlisted} /></div>
+            <aside className={"side" + (listAll ? " all" : "")} aria-label="Startups">
               {!rows.length && <Empty city={C.name} onClear={() => setF(EMPTY)} />}
               {onMap.length > 0 && <h3>On the map <span>{onMap.length}</span></h3>}
               {onMap.map((r) => <CompanyCard key={r.id} co={r} scores={profile ? scores : undefined} newIds={newIds} selected={sel === r.id} onPick={() => pick(r.id)} />)}
               {offMap.length > 0 && <h3 id="offhead">Area not listed <span>{offMap.length}</span></h3>}
               {offMap.map((r) => <CompanyCard key={r.id} co={r} scores={profile ? scores : undefined} newIds={newIds} selected={sel === r.id} onPick={() => pick(r.id)} />)}
+              {!listAll && rows.length > PHONE_LIST && (
+                <button className="more showall" onClick={() => setListAll(true)}>Show all {rows.length} startups</button>
+              )}
             </aside>
           </section>
         )}

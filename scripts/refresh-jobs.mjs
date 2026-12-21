@@ -11,6 +11,7 @@
 //
 // Usage:  node scripts/refresh-jobs.mjs
 import fs from "node:fs/promises";
+import { MAX_CAREER_DAYS, capPerCompany, isTooSenior, tidyTitle, wrongCity } from "./job-rules.mjs";
 
 const ENV = process.env;
 const MAX_DAYS = 30;          // drop roles older than this from API sources
@@ -61,9 +62,11 @@ const counts = {};
 function add(src, { city, company, title, where = "", url, posted, type, salary = null, lat = null, lng = null, website = "", stage, live = false }) {
   if (!city || !company || !title || !url || BLOCK.test(company)) return;
   if (!/^https?:\/\//i.test(String(url))) return; // never store javascript: or other odd links
-  company = String(company).slice(0, 120); title = String(title).replace(/<[^>]*>/g, "").slice(0, 200);
-  // career pages only list open roles, so their age doesn't matter; search APIs can return stale posts
-  if (!live && posted && posted < daysAgo(MAX_DAYS)) return;
+  company = String(company).slice(0, 120); title = tidyTitle(String(title).replace(/<[^>]*>/g, "").slice(0, 200));
+  // leave out leadership roles and roles whose title names another city (rules in job-rules.mjs)
+  if (isTooSenior(title) || wrongCity(title, city)) return;
+  // search APIs can return stale posts; career pages only list open roles, but some keep them "open" for years
+  if (posted && posted < daysAgo(live ? MAX_CAREER_DAYS : MAX_DAYS)) return;
   const key = slug(company) + "|" + slug(title) + "|" + city;
   if (fresh.has(key)) return;
   const area = areaOf(city, where);
@@ -216,8 +219,9 @@ if (!fresh.size && !ycAdded) { console.error("No roles fetched from any source, 
 
 const API_SOURCES = new Set(["Careers page", "JSearch", "Adzuna"]);
 const kept = old.jobs.filter((j) => !API_SOURCES.has(j.source) && j.posted >= daysAgo(KEEP_SNAPSHOT_DAYS))
-  .filter((j) => !fresh.has(slug(j.company) + "|" + slug(j.title) + "|" + j.city));
-const jobs = [...fresh.values(), ...kept].sort((a, b) => b.posted.localeCompare(a.posted));
+  .filter((j) => !fresh.has(slug(j.company) + "|" + slug(j.title) + "|" + j.city))
+  .filter((j) => !isTooSenior(j.title) && !wrongCity(j.title, j.city));
+const jobs = capPerCompany([...fresh.values(), ...kept].sort((a, b) => b.posted.localeCompare(a.posted)));
 await fs.writeFile("data/jobs.json", JSON.stringify({ updated: new Date().toISOString().slice(0, 10), jobs }, null, 1));
 await fs.writeFile("data/companies.json", JSON.stringify(companies, null, 1));
 console.log(`Saved ${jobs.length} roles: ${Object.entries(counts).map(([k, v]) => `${v} from ${k}`).join(", ")}, ${kept.length} kept from before.`);
